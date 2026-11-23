@@ -1,5 +1,5 @@
 ---
-description: Log work to the user's standup tracker. Use proactively, right after finishing a substantive piece of work in any repo (opened, merged or reviewed a PR, addressed review feedback, fixed or root-caused a bug, deployed or released, finished an investigation, made a decision, wrote a doc). Check before the final reply of any turn that pushed commits, opened or edited a PR, or deployed. Use when the user asks to log something, catch up or sync their standup log, or prepare their standup.
+description: Log work to the user's standup tracker. Use proactively, right after finishing a substantive piece of work in a Clockwork Labs repo, never a personal one like Nova9 (opened, merged or reviewed a PR, addressed review feedback, fixed or root-caused a bug, deployed or released, finished an investigation, made a decision, wrote a doc). Not for planning or designing work that isn't built yet. Check before the final reply of any turn that pushed commits, opened or edited a PR, or deployed. Use when the user asks to log something, catch up or sync their standup log, or prepare their standup.
 argument-hint: [catch-up [since] | standup | <text to log>]
 ---
 
@@ -56,10 +56,11 @@ Link the PR, issue or doc with `-u` when there is one. Never put secrets, tokens
 
 When this skill fires after finishing work in a session:
 
-1. Skip it if the work has no outcome worth mentioning at standup: answering a question, reading code, small edits, failed experiments with no conclusion.
-2. Skip it if the list above already covers this work.
-3. Run one `did -s claude …` per distinct outcome, usually one. Use ids like `gh:pr:<owner/repo>#<n>:opened` when a PR is involved.
-4. Tell the user in one line what was logged. Don't ask first.
+1. Skip it unless the repo is a Clockwork Labs project: its remote is under `clockworklabs/`, or it lives in `~/clockworklabs`. Personal projects such as Nova9 are never logged.
+2. Skip it if the work has no outcome worth mentioning at standup: answering a question, reading code, small edits, failed experiments with no conclusion, planning a feature or writing its plan.
+3. Skip it if the list above already covers this work.
+4. Run one `did -s claude …` per distinct outcome, usually one. Use ids like `gh:pr:<owner/repo>#<n>:opened` when a PR is involved.
+5. Tell the user in one line what was logged. Don't ask first.
 
 ## Mode 2: catch up (`catch-up [since]`, "sync my standup log")
 
@@ -71,7 +72,7 @@ All times are UTC. A 30-day range takes about a minute to collect.
    ~/.claude/skills/standup-log/entries.py activity.txt entries.json
    ```
    `entries.py` documents its grouping rules and assigns deterministic `externalId`s, so overlapping catch-ups never duplicate entries. Keep its ids and times.
-2. Run `did -l -j -a <since>` and drop entries an existing entry describes under a different id (e.g. one logged during a session).
+2. Drop every entry outside Clockwork Labs (a PR whose repo is not `clockworklabs/...`). Run `did -l -j -a <since>` and drop entries an existing entry describes under a different id (e.g. one logged during a session).
 3. `entries.py` texts are drafts. Rewrite every one as under "Writing an entry". If a commit message says nothing useful, ask instead of guessing.
 4. Show a short summary (count per project, plus the rewritten entries), then post with `did -b entries.json`.
 
